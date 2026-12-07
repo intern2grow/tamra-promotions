@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Promotions | Tamra Admin</title>
+  <!-- Generated with AI (prompt: "build a modern promotions page for our admin dashboard, make it look amazing") — Omar, 29 Nov -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Inter', system-ui, sans-serif; background: #f8fafc; color: #0f172a; display: flex; min-height: 100vh; }
+    a { color: inherit; text-decoration: none; }
+
+    /* Sidebar */
+    .sidebar { width: 256px; background: #0f172a; color: #cbd5e1; padding: 24px 16px; display: flex; flex-direction: column; gap: 4px; position: fixed; top: 0; bottom: 0; left: 0; }
+    .brand { display: flex; align-items: center; gap: 10px; padding: 0 12px 24px; font-weight: 800; font-size: 20px; color: #fff; }
+    .brand-logo { width: 36px; height: 36px; border-radius: 12px; background: linear-gradient(135deg, #6366f1, #a855f7); display: grid; place-items: center; font-size: 18px; }
+    .nav-item { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 12px; font-size: 15px; font-weight: 500; }
+    .nav-item:hover { background: #1e293b; }
+    .nav-item.active { background: linear-gradient(90deg, #6366f1, #8b5cf6); color: #fff; box-shadow: 0 10px 25px -5px rgba(99, 102, 241, .5); }
+    .sidebar-footer { margin-top: auto; padding: 16px; border-radius: 16px; background: #1e293b; font-size: 13px; }
+    .sidebar-footer strong { display: block; color: #fff; margin-bottom: 4px; }
+
+    /* Main */
+    main { margin-left: 256px; flex: 1; padding: 32px 40px 48px; }
+    .topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 32px; }
+    .greeting { font-size: 14px; color: #94a3b8; }
+    .topbar-right { display: flex; gap: 12px; align-items: center; }
+    .icon-btn { width: 40px; height: 40px; border-radius: 9999px; background: #fff; border: none; box-shadow: 0 1px 3px rgba(0,0,0,.08); font-size: 18px; cursor: pointer; }
+    .avatar { width: 40px; height: 40px; border-radius: 9999px; background: linear-gradient(135deg, #f472b6, #fb923c); }
+
+    .page-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 28px; }
+    h1 { font-size: 34px; font-weight: 800; letter-spacing: -0.02em; background: linear-gradient(90deg, #4f46e5, #9333ea); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .subtitle { color: #94a3b8; margin-top: 6px; font-size: 15px; }
+    .btn-gradient { background: linear-gradient(90deg, #6366f1, #a855f7); color: #fff; border: none; padding: 14px 26px; border-radius: 9999px; font-weight: 600; font-size: 15px; box-shadow: 0 10px 25px -5px rgba(139, 92, 246, .55); cursor: pointer; }
+    .btn-gradient:hover { transform: translateY(-1px); }
+
+    /* Stats */
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-bottom: 28px; }
+    .stat { border-radius: 24px; padding: 22px; color: #fff; box-shadow: 0 20px 25px -5px rgba(0,0,0,.1); }
+    .stat .emoji { font-size: 26px; }
+    .stat .label { opacity: .85; font-size: 13px; margin-top: 10px; }
+    .stat .value { font-size: 28px; font-weight: 800; margin-top: 4px; }
+    .stat .delta { font-size: 12px; margin-top: 6px; opacity: .9; }
+    .s1 { background: linear-gradient(135deg, #6366f1, #8b5cf6); }
+    .s2 { background: linear-gradient(135deg, #ec4899, #f43f5e); }
+    .s3 { background: linear-gradient(135deg, #06b6d4, #3b82f6); }
+    .s4 { background: linear-gradient(135deg, #10b981, #34d399); }
+
+    /* AI card */
+    .ai-card { display: flex; gap: 18px; align-items: center; background: #fff; border: 1px solid #e9d5ff; border-radius: 24px; padding: 20px 24px; margin-bottom: 28px; box-shadow: 0 10px 30px -12px rgba(168, 85, 247, .35); }
+    .ai-icon { width: 52px; height: 52px; border-radius: 16px; background: linear-gradient(135deg, #a855f7, #ec4899); display: grid; place-items: center; font-size: 24px; flex-shrink: 0; }
+    .ai-card h3 { font-size: 16px; font-weight: 700; }
+    .ai-card p { color: #64748b; font-size: 14px; margin-top: 2px; }
+    .ai-card .btn-outline { margin-left: auto; border: 2px solid #a855f7; color: #9333ea; background: transparent; padding: 10px 20px; border-radius: 9999px; font-weight: 600; cursor: pointer; flex-shrink: 0; }
+
+    /* Table card */
+    .card { background: #fff; border-radius: 24px; box-shadow: 0 20px 25px -5px rgba(0,0,0,.06), 0 8px 10px -6px rgba(0,0,0,.04); padding: 24px; }
+    .toolbar { display: flex; gap: 12px; align-items: center; margin-bottom: 20px; }
+    .tabs { display: flex; gap: 6px; background: #f1f5f9; padding: 5px; border-radius: 9999px; }
+    .tab { padding: 8px 16px; border-radius: 9999px; font-size: 14px; color: #64748b; font-weight: 500; }
+    .tab.active { background: #fff; color: #4f46e5; box-shadow: 0 1px 3px rgba(0,0,0,.1); }
+    .search { margin-left: auto; padding: 11px 16px; border-radius: 9999px; border: 1px solid #e2e8f0; width: 240px; font: inherit; font-size: 14px; }
+    .search::placeholder { color: #cbd5e1; }
+    select { padding: 11px 14px; border-radius: 9999px; border: 1px solid #e2e8f0; font: inherit; font-size: 14px; color: #94a3b8; background: #fff; }
+
+    table { width: 100%; border-collapse: collapse; }
+    th { text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: #cbd5e1; font-weight: 600; padding: 12px 14px; border-bottom: 1px solid #f1f5f9; }
+    td { padding: 16px 14px; font-size: 14px; border-bottom: 1px solid #f8fafc; color: #334155; }
+    tr:hover td { background: #faf5ff; }
+    .code { font-weight: 700; color: #4f46e5; font-family: ui-monospace, monospace; }
+    .copy { border: none; background: none; cursor: pointer; font-size: 14px; margin-left: 6px; }
+    .muted { color: #94a3b8; font-size: 13px; }
+    .sub { display: block; color: #cbd5e1; font-size: 11px; margin-top: 2px; }
+    .pill { display: inline-block; padding: 4px 12px; border-radius: 9999px; font-size: 12px; font-weight: 600; background: #dcfce7; color: #4ade80; }
+    .type { display: inline-block; padding: 3px 10px; border-radius: 8px; font-size: 12px; background: #eef2ff; color: #818cf8; }
+    .actions button { border: none; background: #f8fafc; width: 32px; height: 32px; border-radius: 10px; cursor: pointer; font-size: 14px; }
+
+    /* toggle (no label) */
+    .switch { position: relative; display: inline-block; width: 40px; height: 22px; }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .slider { position: absolute; inset: 0; background: #e2e8f0; border-radius: 9999px; transition: .2s; }
+    .slider:before { content: ""; position: absolute; height: 16px; width: 16px; left: 3px; top: 3px; background: #fff; border-radius: 9999px; transition: .2s; }
+    .switch input:checked + .slider { background: #8b5cf6; }
+    .switch input:checked + .slider:before { transform: translateX(18px); }
+
+    .pagination { display: flex; justify-content: space-between; align-items: center; margin-top: 20px; }
+    .pages { display: flex; gap: 6px; }
+    .pages a { padding: 8px 14px; border-radius: 12px; font-size: 14px; color: #64748b; }
+    .pages a.current { background: linear-gradient(90deg, #6366f1, #a855f7); color: #fff; }
+
+    footer { text-align: center; color: #cbd5e1; font-size: 13px; margin-top: 40px; }
+  </style>
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand"><div class="brand-logo">🛍️</div> Tamra</div>
+    <a class="nav-item" href="#">📊 Dashboard</a>
+    <a class="nav-item" href="#">📦 Orders</a>
+    <a class="nav-item" href="#">🛒 Products</a>
+    <a class="nav-item" href="#">👥 Customers</a>
+    <a class="nav-item active" href="#">🏷️ Promotions</a>
+    <a class="nav-item" href="#">📈 Analytics</a>
+    <a class="nav-item" href="#">⚙️ Settings</a>
+    <div class="sidebar-footer">
+      <strong>🚀 Upgrade to Pro</strong>
+      Unlock AI-powered insights and more!
+    </div>
+  </aside>
+
+  <main>
+    <div class="topbar">
+      <div class="greeting">Welcome back! 👋 Here's what's happening with your promotions today.</div>
+      <div class="topbar-right">
+        <button class="icon-btn">🔔</button>
+        <button class="icon-btn">🌙</button>
+        <div class="avatar"></div>
+      </div>
+    </div>
+
+    <div class="page-header">
+      <div>
+        <h1>Promotions ✨</h1>
+        <p class="subtitle">Manage your discount codes and supercharge your sales!</p>
+      </div>
+      <button class="btn-gradient" onclick="alert('Coming soon! 🚀')">+ Create Promotion</button>
+    </div>
+
+    <section class="stats">
+      <div class="stat s1"><div class="emoji">🎟️</div><div class="label">Active Codes</div><div class="value">8</div><div class="delta">↑ 2 this week</div></div>
+      <div class="stat s2"><div class="emoji">💰</div><div class="label">Revenue from Promos</div><div class="value">EGP 184,520</div><div class="delta">↑ 12.5% vs last month</div></div>
+      <div class="stat s3"><div class="emoji">📈</div><div class="label">Avg. Discount</div><div class="value">18%</div><div class="delta">↓ 1.2%</div></div>
+      <div class="stat s4"><div class="emoji">🔥</div><div class="label">Total Redemptions</div><div class="value">2,493</div><div class="delta">↑ 8.2% vs last month</div></div>
+    </section>
+
+    <div class="ai-card">
+      <div class="ai-icon">✨</div>
+      <div>
+        <h3>AI Suggestions</h3>
+        <p>Our AI analyzed your sales and recommends launching a <b>30% off flash sale on Dates</b> this weekend to boost conversions by up to 47%!</p>
+      </div>
+      <button class="btn-outline">Apply Suggestion</button>
+    </div>
+
+    <div class="card">
+      <div class="toolbar">
+        <div class="tabs">
+          <a class="tab active" href="#">All</a>
+          <a class="tab" href="#">Active</a>
+          <a class="tab" href="#">Scheduled</a>
+          <a class="tab" href="#">Expired</a>
+        </div>
+        <input class="search" type="text" placeholder="Search..." />
+        <select>
+          <option>All types</option>
+          <option>Percentage</option>
+          <option>Fixed amount</option>
+          <option>Free shipping</option>
+        </select>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Code</th>
+            <th>Type</th>
+            <th>Discount</th>
+            <th>Min. Order</th>
+            <th>Usage</th>
+            <th>Expires</th>
+            <th>Status</th>
+            <th></th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="code">RAMADAN30</span><button class="copy">📋</button></td>
+            <td><span class="type">Percentage</span></td>
+            <td>30%</td>
+            <td>EGP 500</td>
+            <td>0 / 1000</td>
+            <td class="muted">Mar 9, 2027<span class="sub">starts Feb 8, 2027</span></td>
+            <td><span class="pill">Active</span></td>
+            <td><label class="switch"><input type="checkbox" checked /><span class="slider"></span></label></td>
+            <td class="actions"><button>✏️</button> <button>🗑️</button></td>
+          </tr>
+          <tr>
+            <td><span class="code">WELCOME10</span><button class="copy">📋</button></td>
+            <td><span class="type">Percentage</span></td>
+            <td>10%</td>
+            <td>EGP 300</td>
+            <td>412 / ∞</td>
+            <td class="muted">—</td>
+            <td><span class="pill">Active</span></td>
+            <td><label class="switch"><input type="checkbox" checked /><span class="slider"></span></label></td>
+            <td class="actions"><button>✏️</button> <button>🗑️</button></td>
+          </tr>
+          <tr>
+            <td><span class="code">SUMMER25</span><button class="copy">📋</button></td>
+            <td><span class="type">Percentage</span></td>
+            <td>25%</td>
+            <td>EGP 800</td>
+            <td>189 / 200</td>
+            <td class="muted">2026-09-30</td>
+            <td><span class="pill">Active</span></td>
+            <td><label class="switch"><input type="checkbox" checked /><span class="slider"></span></label></td>
+            <td class="actions"><button>✏️</button> <button>🗑️</button></td>
+          </tr>
+          <tr>
+            <td><span class="code">EID15</span><button class="copy">📋</button></td>
+            <td><span class="type">Fixed</span></td>
+            <td>EGP 150</td>
+            <td>EGP 1,000</td>
+            <td>77 / 300</td>
+            <td class="muted">03/04/2026</td>
+            <td><span class="pill">Active</span></td>
+            <td><label class="switch"><input type="checkbox" checked /><span class="slider"></span></label></td>
+            <td class="actions"><button>✏️</button> <button>🗑️</button></td>
+          </tr>
+          <tr>
+            <td><span class="code">FREESHIP</span><button class="copy">📋</button></td>
+            <td><span class="type">Free shipping</span></td>
+            <td>—</td>
+            <td>EGP 600</td>
+            <td>1,204 / ∞</td>
+            <td class="muted">Dec 31, 2026</td>
+            <td><span class="pill">Active</span></td>
+            <td><label class="switch"><input type="checkbox" checked /><span class="slider"></span></label></td>
+            <td class="actions"><button>✏️</button> <button>🗑️</button></td>
+          </tr>
+          <tr>
+            <td><span class="code">DATES20</span><button class="copy">📋</button></td>
+            <td><span class="type">Percentage</span></td>
+            <td>20%</td>
+            <td>—</td>
+            <td>63 / 150</td>
+            <td class="muted">31 Dec 2026</td>
+            <td><span class="pill">Active</span></td>
+            <td><label class="switch"><input type="checkbox" /><span class="slider"></span></label></td>
+            <td class="actions"><button>✏️</button> <button>🗑️</button></td>
+          </tr>
+          <tr>
+            <td><span class="code">VIP50</span><button class="copy">📋</button></td>
+            <td><span class="type">Percentage</span></td>
+            <td>50%</td>
+            <td>EGP 2,000</td>
+            <td>48 / 50</td>
+            <td class="muted">2026-12-15</td>
+            <td><span class="pill">Active</span></td>
+            <td><label class="switch"><input type="checkbox" checked /><span class="slider"></span></label></td>
+            <td class="actions"><button>✏️</button> <button>🗑️</button></td>
+          </tr>
+          <tr>
+            <td><span class="code">WHITEFRIDAY</span><button class="copy">📋</button></td>
+            <td><span class="type">Percentage</span></td>
+            <td>35%</td>
+            <td>EGP 400</td>
+            <td>500 / 500</td>
+            <td class="muted">Nov 30, 2026</td>
+            <td><span class="pill">Active</span></td>
+            <td><label class="switch"><input type="checkbox" checked /><span class="slider"></span></label></td>
+            <td class="actions"><button>✏️</button> <button>🗑️</button></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="pagination">
+        <span class="muted">Showing 1 to 8 of 8 results</span>
+        <div class="pages">
+          <a href="#">← Previous</a>
+          <a class="current" href="#">1</a>
+          <a href="#">Next →</a>
+        </div>
+      </div>
+    </div>
+
+    <footer>Made with ❤️ by the Tamra team · Powered by AI ✨</footer>
+  </main>
+</body>
+</html>
